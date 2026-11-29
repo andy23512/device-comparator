@@ -2,29 +2,30 @@
   @switch (value.type) {
     @case ('number') {
       {{ value.inequalitySymbol || '' }} {{ value.value | number }}
-      {{ value.unit || '' }}
+      {{ value.unit ? i18n.value(value.unit) : '' }}
     }
     @case ('boolean') {
       <mat-icon>{{ value.value ? 'check' : 'close' }}</mat-icon>
     }
     @case ('string') {
-      {{ value.value }}
+      {{ i18n.value(value.value) }}
     }
     @case ('three-d-size') {
       {{ value.value.join('*') }} (mm)
     }
     @case ('number-range') {
-      {{ value.value.min }}-{{ value.value.max }} {{ value.unit || '' }}
+      {{ value.value.min }}-{{ value.value.max }}
+      {{ value.unit ? i18n.value(value.unit) : '' }}
     }
   }
   {{ value.isInferred && '*' }}
   @if (value.crossReference) {
-    <a href="#" (click)="openCrossReferenceDialog($event)">[ref]</a>
+    <a href="#" (click)="openCrossReferenceDialog($event)">{{ 'app.reference' | translate }}</a>
   }
 } @else if (valueType === 'number') {
   {{ value | number }}
 } @else if (valueType === 'boolean') {
   <mat-icon>{{ value ? 'check' : 'close' }}</mat-icon>
 } @else {
-  {{ value }}
+  {{ valueType === 'string' ? i18n.value(value) : value }}
 }

@@ -1,10 +1,18 @@
 <mat-toolbar color="primary">
-  Device Comparator
+  {{ 'app.title' | translate }}
   <div class="spacer"></div>
-  <button mat-icon-button (click)="openSettingDialog()">
+  <button
+    mat-icon-button
+    [attr.aria-label]="'app.settings' | translate"
+    (click)="openSettingDialog()"
+  >
     <mat-icon>settings</mat-icon>
   </button>
-  <button mat-icon-button (click)="openInformationDialog()">
+  <button
+    mat-icon-button
+    [attr.aria-label]="'app.information' | translate"
+    (click)="openInformationDialog()"
+  >
     <mat-icon>information</mat-icon>
   </button>
 </mat-toolbar>

@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ICellRendererParams } from 'ag-grid-community';
 
 import { SpecCellRendererComponent } from './spec-cell-renderer.component';
+import { provideTestTranslate } from '../../testing/translate-testing';
 
 describe('SpecCellRendererComponent', () => {
   let component: SpecCellRendererComponent;
@@ -9,7 +10,8 @@ describe('SpecCellRendererComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [SpecCellRendererComponent]
+      imports: [SpecCellRendererComponent],
+      providers: [provideTestTranslate()],
     })
     .compileComponents();
 

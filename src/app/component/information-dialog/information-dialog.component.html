@@ -1,106 +1,39 @@
-<h2 mat-dialog-title>Device Comparator</h2>
+<h2 mat-dialog-title>{{ 'app.title' | translate }}</h2>
 <mat-dialog-content>
-  <p>
-    This is a comparator which helps you to comparing the spec between
-    CharaChorder devices, Master Forge and Svalboard. The source code can be
-    accessed here:
-    <a
-      href="https://github.com/andy23512/device-comparator"
-      target="_blank"
-      rel="noopener"
-      >https://github.com/andy23512/device-comparator</a
-    >.
-  </p>
-  <h3>Notices</h3>
+  <p [innerHTML]="'info.intro' | translate"></p>
+  <h3>{{ 'info.notices' | translate }}</h3>
   <ol>
+    <li [innerHTML]="'info.notice1' | translate"></li>
+    <li>{{ 'info.notice2' | translate }}</li>
+    <li>{{ 'info.notice3' | translate }}</li>
+    <li>{{ 'info.notice4' | translate }}</li>
+    <li>{{ 'info.notice5' | translate }}</li>
     <li>
-      You could learn more differences between CC2 and CC1 from the
-      <a
-        href="https://www.charachorder.com/products/cc2"
-        target="_blank"
-        rel="noopener"
-        >CC2 Product Page</a
-      >.
-    </li>
-    <li>
-      It seems to me that other unmentioned specs of CC devices would be similar
-      to those of CC1, and they would be marked with an * in the comparison
-      table.
-    </li>
-    <li>
-      CCU and CC2.1 uses the same PCB as CC2, so some of the specs of them would
-      be same to those of CC2.
-    </li>
-    <li>
-      You could further confirm the specs on their Discord server if you have
-      any questions.
-    </li>
-    <li>
-      "???" are the specs which I am not sure about or cannot find information
-      about. If you know of any helpful resources, please message me on Discord
-      (Tangent Chang, &#64;andy23512).
-    </li>
-    <li>
-      If you prefer a comparison from my experience, check out my review
-      articles.
+      {{ 'info.notice6' | translate }}
       <ul>
-        <li>
-          <a
-            href="https://andy23512.github.io/blog/tangent-s-review-to-charachorder-one/"
-            target="_blank"
-            rel="noopener"
-            >Review to CC1</a
-          >
-        </li>
-        <li>
-          <a
-            href="https://andy23512.github.io/blog/tangent-s-review-to-charachorder-two/"
-            target="_blank"
-            rel="noopener"
-            >Review to CC2</a
-          >
-        </li>
-        <li>
-          <a
-            href="https://andy23512.github.io/blog/tangent-s-review-to-key-caps-of-charachorder-one-and-charachorder-two/"
-            target="_blank"
-            rel="noopener"
-            >Review to Key Caps of CC1 and CC2</a
-          >
-        </li>
-        <li>
-          <a
-            href="https://andy23512.github.io/blog/tangent-s-review-to-master-forge/"
-            target="_blank"
-            rel="noopener"
-            >Review to M4G</a
-          >
-        </li>
+        @for (review of reviewKeys; track review) {
+          <li>
+            <a
+              [href]="'info.reviews.' + review + '.url' | translate"
+              target="_blank"
+              rel="noopener"
+              >{{ 'info.reviews.' + review + '.name' | translate }}</a
+            >
+          </li>
+        }
       </ul>
     </li>
   </ol>
-  <h3>Disclaimer</h3>
-  <p>
-    This site is not affiliated, associated, authorized, endorsed by, or in any
-    way officially connected with CharaChorder and Svalboard. The official
-    website of CharaChorder and Svalboard can be found at
-    <a href="https://www.charachorder.com/" target="_blank" rel="noopener"
-      >https://www.charachorder.com/</a
-    >
-    and
-    <a href="https://svalboard.com/" target="_blank" rel="noopener"
-      >https://svalboard.com/</a
-    >
-    .
-  </p>
-  <h3>References</h3>
+  <h3>{{ 'info.disclaimer' | translate }}</h3>
+  <p [innerHTML]="'info.disclaimerText' | translate"></p>
+  <h3>{{ 'info.references' | translate }}</h3>
   @for (group of referenceGroups; track $index) {
-    <h4>{{ group.name }}</h4>
+    <h4>{{ group.nameKey | translate }}</h4>
     <ul>
       @for (reference of group.references; track $index) {
         <li>
           <a [href]="reference.url" target="_blank" rel="noopener">{{
-            reference.name
+            reference.nameKey | translate
           }}</a>
         </li>
       }
@@ -108,5 +41,7 @@
   }
 </mat-dialog-content>
 <mat-dialog-actions>
-  <button mat-button mat-dialog-close cdkFocusInitial>Close</button>
+  <button mat-button mat-dialog-close cdkFocusInitial>
+    {{ 'app.close' | translate }}
+  </button>
 </mat-dialog-actions>

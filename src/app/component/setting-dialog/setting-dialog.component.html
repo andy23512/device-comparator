@@ -1,5 +1,17 @@
 <mat-dialog-content>
-  <h3>Column Settings</h3>
+  <h3>{{ 'settings.language' | translate }}</h3>
+  <mat-button-toggle-group
+    [attr.aria-label]="'settings.language' | translate"
+    [value]="uiLanguage()"
+    (change)="setLanguage($event.value)"
+  >
+    @for (language of languages; track language.id) {
+      <mat-button-toggle [value]="language.id">{{
+        language.name
+      }}</mat-button-toggle>
+    }
+  </mat-button-toggle-group>
+  <h3>{{ 'settings.columns' | translate }}</h3>
   <div cdkDropList class="column-list" (cdkDropListDropped)="onDrop($event)">
     @for (device of devices(); track device.key) {
       <div cdkDrag class="column-item">

@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ICellRendererParams } from 'ag-grid-community';
 import { FullWidthCellRendererComponent } from './full-width-cell-renderer.component';
+import { provideTestTranslate } from '../../testing/translate-testing';
 
 describe('FullWidthCellRendererComponent', () => {
   let component: FullWidthCellRendererComponent;
@@ -9,6 +10,7 @@ describe('FullWidthCellRendererComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [FullWidthCellRendererComponent],
+      providers: [provideTestTranslate()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(FullWidthCellRendererComponent);

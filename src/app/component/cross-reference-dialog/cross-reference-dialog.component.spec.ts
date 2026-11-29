@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { CrossReferenceDialogComponent } from './cross-reference-dialog.component';
+import { provideTestTranslate } from '../../testing/translate-testing';
 
 describe('ReferenceDialogComponent', () => {
   let component: CrossReferenceDialogComponent;
@@ -10,6 +11,7 @@ describe('ReferenceDialogComponent', () => {
     await TestBed.configureTestingModule({
       imports: [CrossReferenceDialogComponent],
       providers: [
+        provideTestTranslate(),
         {
           provide: MAT_DIALOG_DATA,
           useValue: { crossReference: 'price_info' },

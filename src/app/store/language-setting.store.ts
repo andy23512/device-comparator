@@ -1,0 +1,93 @@
+import {
+  withDevtools,
+  withStorageSync,
+} from '@angular-architects/ngrx-toolkit';
+import { DOCUMENT } from '@angular/common';
+import { effect, inject } from '@angular/core';
+import {
+  patchState,
+  signalStore,
+  withHooks,
+  withMethods,
+  withState,
+} from '@ngrx/signals';
+import { TranslateService } from '@ngx-translate/core';
+import {
+  HTML_LANG,
+  LanguageSetting,
+  SUPPORTED_LANGUAGES,
+  UiLanguage,
+} from '../model/language-setting.model';
+
+const LANGUAGE_SETTING_KEY = 'languageSetting';
+// localStorage is shared by every project on andy23512.github.io, so the key is prefixed.
+export const LANGUAGE_SETTING_STORAGE_KEY = `device-comparator-${LANGUAGE_SETTING_KEY}`;
+
+/** Maps browser languages such as "ja-JP" or "zh-Hant-TW" to a supported language. */
+export function detectUiLanguage(browserLang: string | undefined): UiLanguage {
+  const detected = browserLang as UiLanguage | undefined;
+  if (detected && SUPPORTED_LANGUAGES.some(({ id }) => id === detected)) {
+    return detected;
+  }
+  const lower = browserLang?.toLowerCase() ?? '';
+  const primary = lower.split(/[-_]/)[0];
+  if (primary === 'ja') {
+    // Browsers report Japanese as "ja" / "ja-JP", but the UI code is "jp".
+    return UiLanguage.JP;
+  }
+  if (primary === 'zh') {
+    // Simplified Chinese is not offered, so it falls back to English.
+    return /^zh[-_](cn|sg|hans)/.test(lower) ? UiLanguage.EN : UiLanguage.ZH_TW;
+  }
+  return UiLanguage.EN;
+}
+
+function getInitialLanguageSetting(): LanguageSetting {
+  const translateService = inject(TranslateService);
+  return {
+    uiLanguage: detectUiLanguage(translateService.getBrowserCultureLang()),
+  };
+}
+
+export const LanguageSettingStore = signalStore(
+  { providedIn: 'root', protectedState: false },
+  withDevtools(LANGUAGE_SETTING_KEY),
+  withStorageSync({
+    key: LANGUAGE_SETTING_STORAGE_KEY,
+    parse(stateString: string) {
+      const saved = JSON.parse(stateString) as Partial<LanguageSetting>;
+      const supported = SUPPORTED_LANGUAGES.some(
+        ({ id }) => id === saved.uiLanguage,
+      );
+      return {
+        ...getInitialLanguageSetting(),
+        ...(supported ? saved : {}),
+      };
+    },
+  }),
+  withState(() => getInitialLanguageSetting()),
+  withMethods((store) => ({
+    set<K extends keyof LanguageSetting>(key: K, value: LanguageSetting[K]) {
+      patchState(store, (state) => ({ ...state, [key]: value }));
+    },
+  })),
+  withHooks({
+    onInit(store) {
+      const translateService = inject(TranslateService);
+      const document = inject(DOCUMENT);
+      effect(() => {
+        const language = store.uiLanguage();
+        translateService.use(language).subscribe(() => {
+          document.documentElement.lang = HTML_LANG[language];
+          document.title = translateService.instant('meta.title');
+          document
+            .querySelector('meta[name="description"]')
+            ?.setAttribute(
+              'content',
+              translateService.instant('meta.description'),
+            );
+        });
+      });
+    },
+  }),
+);

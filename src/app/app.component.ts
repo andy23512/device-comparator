@@ -3,6 +3,8 @@ import { MatIconButton } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
 import { MatToolbar } from '@angular/material/toolbar';
+import { TranslatePipe } from '@ngx-translate/core';
+import { I18nService } from './service/i18n.service';
 import { AgGridAngular } from 'ag-grid-angular';
 import {
   CellStyleModule,
@@ -42,13 +44,14 @@ function camelCaseToWords(s: string) {
 
 @Component({
   standalone: true,
-  imports: [AgGridAngular, MatToolbar, MatIcon, MatIconButton],
+  imports: [AgGridAngular, MatToolbar, MatIcon, MatIconButton, TranslatePipe],
   selector: 'app-root',
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
 })
 export class AppComponent {
   public matDialog = inject(MatDialog);
+  private readonly i18n = inject(I18nService);
   public readonly deviceListStore = inject(DeviceListStore);
   public readonly deviceList = this.deviceListStore.devices;
   public readonly theme = themeQuartz.withPart(colorSchemeDark).withParams({
@@ -64,12 +67,14 @@ export class AppComponent {
           category: category.name
             ? category.name
             : camelCaseToWords(category.key),
+          categoryKey: category.key,
         },
       ] as any[]
     ).concat(
       specs.map((s) => {
         return {
           spec: s.name ? s.name : camelCaseToWords(s.key),
+          specKey: s.key,
           crossReference: s.crossReference,
           ...Object.fromEntries(
             DEVICES.map((d) => {
@@ -104,6 +109,7 @@ export class AppComponent {
       [
         {
           field: 'spec',
+          headerName: this.i18n.app('spec', 'Spec'),
           pinned: 'left' as const,
           maxWidth: 200,
           wrapText: true,

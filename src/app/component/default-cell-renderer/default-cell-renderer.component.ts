@@ -2,8 +2,10 @@ import { CommonModule } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
+import { TranslatePipe } from '@ngx-translate/core';
 import { ICellRendererAngularComp } from 'ag-grid-angular';
 import { ICellRendererParams } from 'ag-grid-community';
+import { I18nService } from '../../service/i18n.service';
 import {
   CrossReferenceDialogComponent,
   CrossReferenceDialogData,
@@ -12,13 +14,14 @@ import {
 @Component({
   selector: 'app-default-cell-renderer',
   standalone: true,
-  imports: [CommonModule, MatIconModule],
+  imports: [CommonModule, MatIconModule, TranslatePipe],
   templateUrl: './default-cell-renderer.component.html',
   styleUrl: './default-cell-renderer.component.scss',
 })
 export class DefaultCellRendererComponent implements ICellRendererAngularComp {
   public value: any;
   public readonly matDialog = inject(MatDialog);
+  public readonly i18n = inject(I18nService);
 
   get valueType() {
     return typeof this.value;

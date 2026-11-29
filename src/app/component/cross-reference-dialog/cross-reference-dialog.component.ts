@@ -7,8 +7,9 @@ import {
   MatDialogClose,
   MatDialogContent,
 } from '@angular/material/dialog';
+import { TranslatePipe } from '@ngx-translate/core';
 import { KatexDirective } from '../../directive/katex.directive';
-import { CROSS_REFERENCES } from '../../const/cross-reference.consts';
+import { I18nService } from '../../service/i18n.service';
 import {
   CrossReferenceContent,
   CrossReferenceKey,
@@ -26,16 +27,18 @@ export interface CrossReferenceDialogData {
     MatDialogContent,
     MatDialogActions,
     MatDialogClose,
-    MatButton
+    MatButton,
+    TranslatePipe,
 ],
   templateUrl: './cross-reference-dialog.component.html',
   styleUrl: './cross-reference-dialog.component.scss',
 })
 export class CrossReferenceDialogComponent {
   public readonly data: CrossReferenceDialogData = inject(MAT_DIALOG_DATA);
+  private readonly i18n = inject(I18nService);
 
   get content() {
-    return CROSS_REFERENCES[this.data.crossReference];
+    return this.i18n.crossReference(this.data.crossReference);
   }
 
   public isString(item: CrossReferenceContent[0]) {

@@ -1,4 +1,4 @@
-{{ data.spec }}
+{{ i18n.spec(data.specKey, data.spec) }}
 @if (data.crossReference) {
-  <a href="#" (click)="openCrossReferenceDialog($event)">[ref]</a>
+  <a href="#" (click)="openCrossReferenceDialog($event)">{{ 'app.reference' | translate }}</a>
 }

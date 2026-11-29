@@ -7,14 +7,15 @@ import {
   MatDialogContent,
   MatDialogTitle,
 } from '@angular/material/dialog';
+import { TranslatePipe } from '@ngx-translate/core';
 
 interface Reference {
-  name: string;
+  nameKey: string;
   url: string;
 }
 
 interface ReferenceGroup {
-  name: string;
+  nameKey: string;
   references: Reference[];
 }
 
@@ -26,59 +27,61 @@ interface ReferenceGroup {
     MatDialogContent,
     MatDialogActions,
     MatDialogClose,
-    MatButton
-],
+    MatButton,
+    TranslatePipe,
+  ],
   templateUrl: './information-dialog.component.html',
   styleUrl: './information-dialog.component.scss',
 })
 export class InformationDialogComponent {
+  reviewKeys = ['cc1', 'cc2', 'keycaps', 'm4g'];
   referenceGroups: ReferenceGroup[] = [
     {
-      name: 'CharaChorder and Forge',
+      nameKey: 'groups.charachorder',
       references: [
         {
-          name: '"Master Forge: Specs Reveal" Video',
+          nameKey: 'references.masterForgeSpecsVideo',
           url: 'https://youtu.be/x2swE9URxeA?feature=shared',
         },
         {
-          name: 'CC2 Product Page',
+          nameKey: 'references.cc2ProductPage',
           url: 'https://www.charachorder.com/products/cc2',
         },
         {
-          name: 'CCL Product Page',
+          nameKey: 'references.cclProductPage',
           url: 'https://www.charachorder.com/products/charachorder-lite',
         },
         {
-          name: 'CCX Kickstarter Page',
+          nameKey: 'references.ccxKickstarter',
           url: 'https://www.kickstarter.com/projects/charachorder/charachorder-x-type-at-the-speed-of-thought/',
         },
         {
-          name: 'CharaChorder Official Documentation',
+          nameKey: 'references.charachorderDocs',
           url: 'https://docs.charachorder.com',
         },
         {
-          name: 'CharaChorder Discord Server',
+          nameKey: 'references.charachorderDiscord',
           url: 'https://discord.gg/charachorder',
         },
       ],
     },
     {
-      name: 'Svalboard',
+      nameKey: 'groups.svalboard',
       references: [
         {
-          name: 'Svalboard Product Page',
+          nameKey: 'references.svalboardProductPage',
           url: 'https://svalboard.com/products/lightly',
         },
         {
-          name: 'Svalboard Manual',
+          nameKey: 'references.svalboardManual',
           url: 'https://docs.google.com/document/d/1Um4EAIK-GLQGw-9xHUFe-aCtHJDENYUSzhcqQi9ppwU/edit?tab=t.0',
         },
         {
-          name: 'QMK Combos Documentation',
+          nameKey: 'references.qmkCombos',
           url: 'https://docs.qmk.fm/features/combo',
         },
         {
-          name: 'Svalboard Discord Server',
+          nameKey: 'references.svalboardDiscord',
           url: 'https://discord.gg/DnGcHM4Rg8',
         },
       ],

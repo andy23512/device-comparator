@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { InformationDialogComponent } from './information-dialog.component';
+import { provideTestTranslate } from '../../testing/translate-testing';
 
 describe('InformationDialogComponent', () => {
   let component: InformationDialogComponent;
@@ -8,6 +9,7 @@ describe('InformationDialogComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [InformationDialogComponent],
+      providers: [provideTestTranslate()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(InformationDialogComponent);

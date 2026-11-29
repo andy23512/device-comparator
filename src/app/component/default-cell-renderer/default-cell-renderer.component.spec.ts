@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { DefaultCellRendererComponent } from './default-cell-renderer.component';
+import { provideTestTranslate } from '../../testing/translate-testing';
 
 describe('DefaultCellRendererComponent', () => {
   let component: DefaultCellRendererComponent;
@@ -8,6 +9,7 @@ describe('DefaultCellRendererComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [DefaultCellRendererComponent],
+      providers: [provideTestTranslate()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(DefaultCellRendererComponent);
