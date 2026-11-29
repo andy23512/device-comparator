@@ -22,12 +22,23 @@ describe('LanguageSettingStore', () => {
 
   it('saves the chosen language under the prefixed key', () => {
     const store = TestBed.inject(LanguageSettingStore);
-    store.set('uiLanguage', UiLanguage.JP);
+    store.set('uiLanguage', UiLanguage.JA);
     TestBed.flushEffects();
     expect(
       JSON.parse(localStorage.getItem(LANGUAGE_SETTING_STORAGE_KEY) as string),
-    ).toEqual({ uiLanguage: 'jp' });
+    ).toEqual({ uiLanguage: 'ja' });
     expect(localStorage.getItem('languageSetting')).toBeNull();
+  });
+
+  it('reads Japanese saved as "jp" (the old code) as "ja"', () => {
+    localStorage.setItem(
+      LANGUAGE_SETTING_STORAGE_KEY,
+      JSON.stringify({ uiLanguage: 'jp' }),
+    );
+
+    expect(TestBed.inject(LanguageSettingStore).uiLanguage()).toBe(
+      UiLanguage.JA,
+    );
   });
 
   it('restores a saved language', () => {
@@ -44,6 +55,6 @@ describe('LanguageSettingStore', () => {
       JSON.stringify({ uiLanguage: 'fr' }),
     );
     const language = TestBed.inject(LanguageSettingStore).uiLanguage();
-    expect(['en', 'zh-TW', 'jp']).toContain(language);
+    expect(['en', 'zh-TW', 'ja']).toContain(language);
   });
 });

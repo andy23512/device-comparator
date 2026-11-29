@@ -10,7 +10,7 @@ export function provideTestTranslate() {
 /** Reads the real texts of a language from `public/i18n` and switches to it. */
 export function loadTranslations(
   translateService: TranslateService,
-  language: 'en' | 'zh-TW' | 'jp',
+  language: 'en' | 'zh-TW' | 'ja',
 ) {
   const path = join(process.cwd(), 'public', 'i18n', `${language}.json`);
   translateService.setTranslation(

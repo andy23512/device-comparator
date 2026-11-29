@@ -3,7 +3,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { TranslateService } from '@ngx-translate/core';
 import { map, merge } from 'rxjs';
 import { CROSS_REFERENCES } from '../const/cross-reference.consts';
-import { CROSS_REFERENCES_JP } from '../const/cross-reference.jp.consts';
+import { CROSS_REFERENCES_JA } from '../const/cross-reference.ja.consts';
 import { CROSS_REFERENCES_ZH_TW } from '../const/cross-reference.zh-TW.consts';
 import {
   CrossReferenceContent,
@@ -17,7 +17,7 @@ const CROSS_REFERENCES_BY_LANGUAGE: Record<
 > = {
   [UiLanguage.EN]: CROSS_REFERENCES,
   [UiLanguage.ZH_TW]: CROSS_REFERENCES_ZH_TW,
-  [UiLanguage.JP]: CROSS_REFERENCES_JP,
+  [UiLanguage.JA]: CROSS_REFERENCES_JA,
 };
 
 /**

@@ -3,7 +3,7 @@ import {
   CrossReferenceKey,
 } from '../model/cross-reference.model';
 
-export const CROSS_REFERENCES_JP = {
+export const CROSS_REFERENCES_JA = {
   m4g_switch_durability: [
     {
       type: 'url',

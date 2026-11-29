@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { TestBed } from '@angular/core/testing';
 import { TranslateService } from '@ngx-translate/core';
 import { CROSS_REFERENCES } from '../const/cross-reference.consts';
-import { CROSS_REFERENCES_JP } from '../const/cross-reference.jp.consts';
+import { CROSS_REFERENCES_JA } from '../const/cross-reference.ja.consts';
 import { CROSS_REFERENCES_ZH_TW } from '../const/cross-reference.zh-TW.consts';
 import { DEVICES } from '../const/device.consts';
 import { SPEC_CATEGORIES } from '../const/spec-category.consts';
@@ -15,7 +15,7 @@ import {
 } from '../testing/translate-testing';
 import { I18nService } from './i18n.service';
 
-const LANGUAGES = ['en', 'zh-TW', 'jp'] as const;
+const LANGUAGES = ['en', 'zh-TW', 'ja'] as const;
 
 function readTexts(language: (typeof LANGUAGES)[number]) {
   return JSON.parse(
@@ -79,14 +79,14 @@ describe('I18nService', () => {
     expect(service.spec('memoryType', 'Memory Type')).toBe('記憶體類型');
     expect(service.category('other', 'Other Spec')).toBe('其他');
 
-    loadTranslations(translateService, 'jp');
-    expect(service.language()).toBe('jp');
+    loadTranslations(translateService, 'ja');
+    expect(service.language()).toBe('ja');
     expect(service.value('Embedded')).toBe('内蔵');
     expect(service.spec('memoryType', 'Memory Type')).toBe('メモリの種類');
   });
 
   it('finds values whose text contains dots', () => {
-    loadTranslations(translateService, 'jp');
+    loadTranslations(translateService, 'ja');
     expect(service.value('0.33 mm (derived) / N/A')).toBe(
       '0.33 mm（算出値）/ N/A',
     );
@@ -108,9 +108,9 @@ describe('I18nService', () => {
     expect(service.crossReference('ccx_dependence')).toBe(
       CROSS_REFERENCES_ZH_TW.ccx_dependence,
     );
-    loadTranslations(translateService, 'jp');
+    loadTranslations(translateService, 'ja');
     expect(service.crossReference('ccx_dependence')).toBe(
-      CROSS_REFERENCES_JP.ccx_dependence,
+      CROSS_REFERENCES_JA.ccx_dependence,
     );
   });
 });
@@ -154,7 +154,7 @@ describe('translation files', () => {
   it('point the review links at the matching blog edition', () => {
     expect(texts['en'].info.reviews.m4g.url).toContain('/blog/');
     expect(texts['zh-TW'].info.reviews.m4g.url).toContain('/blog-zh-tw/');
-    expect(texts['jp'].info.reviews.m4g.url).toContain('/blog-ja/');
+    expect(texts['ja'].info.reviews.m4g.url).toContain('/blog-ja/');
   });
 
   it('keep Simplified Chinese out of zh-TW', () => {
@@ -178,7 +178,7 @@ describe('cross references', () => {
     );
 
   it('cover every key in every language, with the same links and formulas', () => {
-    for (const translated of [CROSS_REFERENCES_ZH_TW, CROSS_REFERENCES_JP]) {
+    for (const translated of [CROSS_REFERENCES_ZH_TW, CROSS_REFERENCES_JA]) {
       expect(Object.keys(translated).sort()).toEqual(
         Object.keys(CROSS_REFERENCES).sort(),
       );
@@ -193,8 +193,8 @@ describe('cross references', () => {
 
 describe('detectUiLanguage', () => {
   it('maps browser languages to the UI languages', () => {
-    expect(detectUiLanguage('ja')).toBe('jp');
-    expect(detectUiLanguage('ja-JP')).toBe('jp');
+    expect(detectUiLanguage('ja')).toBe('ja');
+    expect(detectUiLanguage('ja-JP')).toBe('ja');
     expect(detectUiLanguage('zh-TW')).toBe('zh-TW');
     expect(detectUiLanguage('zh-Hant-HK')).toBe('zh-TW');
     expect(detectUiLanguage('en-US')).toBe('en');

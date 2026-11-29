@@ -13,7 +13,6 @@ import {
 } from '@ngrx/signals';
 import { TranslateService } from '@ngx-translate/core';
 import {
-  HTML_LANG,
   LanguageSetting,
   SUPPORTED_LANGUAGES,
   UiLanguage,
@@ -32,8 +31,8 @@ export function detectUiLanguage(browserLang: string | undefined): UiLanguage {
   const lower = browserLang?.toLowerCase() ?? '';
   const primary = lower.split(/[-_]/)[0];
   if (primary === 'ja') {
-    // Browsers report Japanese as "ja" / "ja-JP", but the UI code is "jp".
-    return UiLanguage.JP;
+    // Browsers also report Japanese as "ja-JP".
+    return UiLanguage.JA;
   }
   if (primary === 'zh') {
     // Simplified Chinese is not offered, so it falls back to English.
@@ -56,6 +55,10 @@ export const LanguageSettingStore = signalStore(
     key: LANGUAGE_SETTING_STORAGE_KEY,
     parse(stateString: string) {
       const saved = JSON.parse(stateString) as Partial<LanguageSetting>;
+      // Japanese used to be saved as "jp".
+      if ((saved.uiLanguage as string) === 'jp') {
+        saved.uiLanguage = UiLanguage.JA;
+      }
       const supported = SUPPORTED_LANGUAGES.some(
         ({ id }) => id === saved.uiLanguage,
       );
@@ -78,7 +81,7 @@ export const LanguageSettingStore = signalStore(
       effect(() => {
         const language = store.uiLanguage();
         translateService.use(language).subscribe(() => {
-          document.documentElement.lang = HTML_LANG[language];
+          document.documentElement.lang = language;
           document.title = translateService.instant('meta.title');
           document
             .querySelector('meta[name="description"]')
