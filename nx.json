@@ -106,5 +106,6 @@
       "typeSeparator": "."
     }
   },
-  "defaultProject": "device-comparator"
+  "defaultProject": "device-comparator",
+  "analytics": false
 }
