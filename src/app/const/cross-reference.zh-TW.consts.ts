@@ -257,7 +257,7 @@ export const CROSS_REFERENCES_ZH_TW = {
     '這取決於生產日期。2022 年 10 月 1 日之前生產的是 SAMD21（48 MHz 單核心），之後生產的是 ESP32-S2（240 MHz 單核心）。',
   ],
   price_info: [
-    '價格是一般的零售價，不是預購或群眾募資的價格。以美元計，不含稅和運費。價格是透過自動化工作每週從官方產品頁面取得，所以可能暫時落後於即時的價格變動。',
+    '價格是一般的零售價，不是預購或群眾募資的價格。以美元計，不含稅、運費和任何折扣。價格是透過自動化工作每週從官方產品頁面取得，所以可能暫時落後於即時的價格變動。',
   ],
   cc2_price: [
     'CC2 已經不再販售。這是它還在販售時的最後價格，取自',
@@ -266,7 +266,7 @@ export const CROSS_REFERENCES_ZH_TW = {
       url: 'https://web.archive.org/web/20241114003021/https://www.charachorder.com/products/cc2',
       content: '2024 年 11 月 14 日存檔的官方產品頁面',
     },
-    '。價格以美元計，不含稅和運費。',
+    '。價格以美元計，不含稅、運費和任何折扣。',
   ],
   cc1_price: [
     'CC1 已經不再販售。這是它還在販售時的最後價格，取自',
@@ -275,6 +275,6 @@ export const CROSS_REFERENCES_ZH_TW = {
       url: 'https://web.archive.org/web/20241014170644/https://www.charachorder.com/products/charachorder-one',
       content: '2024 年 10 月 14 日存檔的官方產品頁面',
     },
-    '，當時頁面顯示已售完。價格以美元計，不含稅和運費。',
+    '，當時頁面顯示已售完。價格以美元計，不含稅、運費和任何折扣。',
   ],
 } satisfies Record<CrossReferenceKey, CrossReferenceContent>;
