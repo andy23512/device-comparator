@@ -56,10 +56,6 @@ export function computePrices(
   svalboardProducts: ShopifyProduct[],
 ): Record<string, PriceValue> {
   return {
-    m4g: {
-      min: getVariantPrice(charachorderProducts, 'master-forge-1'),
-      max: getVariantPrice(charachorderProducts, 'master-forge-premium'),
-    },
     'cc2-1': getVariantPrice(charachorderProducts, 'cc2'),
     cclite: getVariantPrice(charachorderProducts, 'charachorder-lite'),
     ccx: getVariantPrice(charachorderProducts, 'charachorder-x'),

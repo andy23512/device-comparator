@@ -83,14 +83,6 @@ describe('computePrices', () => {
   it('computes single prices and ranges from Shopify product data', () => {
     const charachorderProducts: ShopifyProduct[] = [
       {
-        handle: 'master-forge-1',
-        variants: [{ title: 'Default Title', price: '599.99' }],
-      },
-      {
-        handle: 'master-forge-premium',
-        variants: [{ title: 'Default Title', price: '749.99' }],
-      },
-      {
         handle: 'cc2',
         variants: [{ title: 'Default Title', price: '249.99' }],
       },
@@ -114,7 +106,6 @@ describe('computePrices', () => {
     ];
 
     expect(computePrices(charachorderProducts, svalboardProducts)).toEqual({
-      m4g: { min: 599.99, max: 749.99 },
       'cc2-1': 249.99,
       cclite: 149.99,
       ccx: 99.99,
