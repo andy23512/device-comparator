@@ -6,7 +6,7 @@ const M4G: Device = {
     full: 'Master Forge',
     short: 'M4G',
   },
-  url: 'https://www.charachorder.com/collections/forge-collection/products/master-forge-1',
+  url: null,
   computational: {
     modalities: 'Programmable Keys & Key Combinations',
     possibleInputs: {
